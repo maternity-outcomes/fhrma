@@ -1,0 +1,8 @@
+# Required by the fhrma package
+numpy>=1.22
+scipy>=1.8
+# Plots (fhrma.plot) and the example notebook
+matplotlib>=3.5
+pandas>=1.5
+# Tests
+pytest>=7
