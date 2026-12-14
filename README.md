@@ -154,20 +154,49 @@ pytest
 
 Regression tests compare against the MATLAB results in `data/`; they are skipped if the data folder is missing.
 
-## Citation and licence
+## Citation
+
+This package is a port of the FHRMA toolbox, which is related to several
+papers. Please cite them if you use any of the data or source code:
+
+- [4] must be cited if you use the toolbox (this package included).
+- [1] if you use the morphological analysis (baseline, accelerations, decelerations).
+- [3] if you use the morphological analysis dataset.
+- [5] if you use the WMFB method (current best) for morphological analysis.
+- [6] if you use the false-signal detection (method, interface and/or dataset).
+
+[1] Houzé de l'Aulnoit A, Boudet S, Demailly R, Delgranche A, Peyrodie L,
+Beuscart R, Houzé de l'Aulnoit D. Automated fetal heart rate analysis for
+baseline determination and acceleration/deceleration detection: A comparison
+of 11 methods versus expert consensus. *Biomedical Signal Processing and
+Control* 2019;49:113–123. doi:[10.1016/j.bspc.2018.10.002](https://doi.org/10.1016/j.bspc.2018.10.002)
+
+[2] Houzé de l'Aulnoit A, Boudet S, Demailly R, Peyrodie L, Beuscart R,
+Houzé de l'Aulnoit D. Baseline fetal heart rate analysis: eleven automatic
+methods versus expert consensus. *2016 38th Annual International Conference of
+the IEEE Engineering in Medicine and Biology Society (EMBC)* 2016:3576–3581.
+doi:[10.1109/EMBC.2016.7591501](https://doi.org/10.1109/EMBC.2016.7591501)
+
+[3] Boudet S, Houzé de l'Aulnoit A, Demailly R, Delgranche A, Peyrodie L,
+Beuscart R, Houzé de l'Aulnoit D. Fetal heart rate signal dataset for training
+morphological analysis methods and evaluating them against an expert consensus.
+*Preprints* 2019. doi:[10.20944/preprints201907.0039.v1](https://doi.org/10.20944/preprints201907.0039.v1)
+
+[4] Boudet S, Houzé de l'Aulnoit A, Demailly R, Delgranche A, Peyrodie L,
+Beuscart R, Houzé de l'Aulnoit D. A fetal heart rate morphological analysis
+toolbox for MATLAB. *SoftwareX* 2020;11:100428.
+doi:[10.1016/j.softx.2020.100428](https://doi.org/10.1016/j.softx.2020.100428)
+
+[5] Boudet S, Houzé de l'Aulnoit A, Demailly R, Peyrodie L, Beuscart R,
+Houzé de l'Aulnoit D. Fetal heart rate baseline computation with a weighted
+median filter. *Computers in Biology and Medicine* 2019;114:103468.
+doi:[10.1016/j.compbiomed.2019.103468](https://doi.org/10.1016/j.compbiomed.2019.103468)
+
+[6] Boudet S, Houzé de l'Aulnoit A, Demailly R, Peyrodie L, Houzé de
+l'Aulnoit D. Use of deep learning to detect the maternal heart rate and false
+signals on fetal heart rate recordings. *Biosensors* 2022;12(9):691.
+doi:[10.3390/bios12090691](https://doi.org/10.3390/bios12090691)
+
+## Licence
 
 GPL-3.0-or-later, like the original toolbox.
-
-This toolbox is related to several papers. Please cite those papers if you use any of the data or source code of this repository. [4] must be cited if you use the toolbox. [1] must be cited if you use the morphological analysis (baseline, Acceleration, deceleration) [3] must be cited if you use the morphological analysis dataset. [5] must be cited if you use the WMFB method (current best) for morphological analysis. [6] must be cited if you use the false signal detection, method, interface and/or dataset.
-
-[1] Houzé de l’Aulnoit, A., Boudet, S., Demailly, R., Delgranche, A., Peyrodie, L., Beuscart, R., Houzé de l’Aulnoit,D. - Automated fetal heart rate analysis for baseline determination and acceleration/deceleration detection: A comparison of 11 methods versus expert consensus. Biomedical Signal Processing and Control 49:113 -123,2019, DOI:10.1016/j.bspc.2018.10.002 Download on Researchgate
-
-[2] Houzé de l'Aulnoit, Agathe, Boudet, Samuel, Demailly, Romain, Peyrodie, Laurent, Beuscart, Regis, Houzé de l'Aulnoit, Denis - Baseline fetal heart rate analysis: eleven automatic methods versus expert consensus. Engineering in Medicine and Biology Society (EMBC), 2016 IEEE 38th Annual International Conference of the pp. 3576--3581,2016, DOI:10.1109/EMBC.2016.7591501 Download on researchgate
-
-[3] Boudet, S., Houzé de l’Aulnoit, A., Demailly, R., Delgranche, A., Peyrodie, L., Beuscart, R., Houzé de l’Aulnoit,D. - Fetal heart rate signal dataset for training morphological analysis methods and evaluating them against an expert consensus. Preprints pp. Submitted to data in brief,2019, DOI:10.20944/preprints201907.0039.v1 Download on researchgate
-
-[4] Boudet, S., Houzé de l’Aulnoit, A., Demailly, R., Delgranche, A., Peyrodie, L., Beuscart, R., Houzé de l’Aulnoit,D. - A fetal heart rate morphological analysis toolbox for MATLAB. SoftwareX. 2020 Jan 1;11:100428. DOI:10.1016/j.softx.2020.100428 Download on researchgate
-
-[5] Boudet, S., Houzé de l’Aulnoit, A., Demailly, R., Peyrodie, L., Beuscart, R., Houzé de l’Aulnoit,D. - Fetal heart rate baseline computation with a weighted median filter. Computers in biology and medicine. 2019 Nov 1;114:103468. DOI:10.1016/j.compbiomed.2019.103468 Download on researchgate
-
-[6] Boudet, S., Houzé de l’Aulnoit, A., Demailly, R., Peyrodie, L., Houzé de l’Aulnoit,D. - Use of deep learning to detect the maternal heart rate and false signals on fetal heart rate recordings. Biosensors 2022; 12(9):691. DOI:10.3390/bios12090691 Download on researchgate
