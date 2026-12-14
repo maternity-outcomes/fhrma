@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fhrma"
+version = "2.1.1"
+description = "Fetal Heart Rate Morphological Analysis: Python port of the FHRMA MATLAB toolbox (baseline, accelerations/decelerations, false-signal detection)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Michael Allen", email = "michael.allen1966@gmail.com" }]
+keywords = ["cardiotocography", "CTG", "fetal heart rate", "FHR", "baseline", "signal processing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Healthcare Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = ["numpy>=1.22", "scipy>=1.8"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.5"]
+examples = ["matplotlib>=3.5", "pandas>=1.5"]
+test = ["pytest>=7"]
+
+[project.scripts]
+fhrma = "fhrma.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/maternity-outcomes/fhrma"
+Source = "https://github.com/maternity-outcomes/fhrma"
+"Original MATLAB toolbox" = "https://github.com/utsb-fmm/FHRMA"
+
+[tool.setuptools.packages.find]
+include = ["fhrma*"]
+
+[tool.setuptools.package-data]
+"fhrma.models" = ["*.mat"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -12,19 +12,26 @@ by S. Boudet et al. It provides:
 
 Signals are sampled at 4 Hz; missing signal is coded 0.
 
-## Setup
-
-Nothing to install: `fhrma/` is a plain package directory. Work from this
-folder (scripts, notebooks, `python -m fhrma`) and `import fhrma` picks it up.
-Only the dependencies are needed:
+## Installation
 
 ```bash
-pip install -r requirements.txt
+pip install fhrma              # NumPy + SciPy only
+pip install "fhrma[plot]"      # + matplotlib for fhrma.plot
 ```
 
-NumPy and SciPy are required; matplotlib (plots) and pandas (example notebook)
-are optional. To use the package from another folder, add this folder to the
-path, e.g. `sys.path.insert(0, "/path/to/fhrma-python")` or `PYTHONPATH`.
+This installs the package, the FS model weights and the `fhrma` command.
+The datasets (~440 MB) are not on PyPI: clone the
+[repository](https://github.com/maternity-outcomes/fhrma) for `data/`, then
+point to it with `FHRMA_DATA` or `root=` / `--root` (or work from the clone,
+where it is found automatically).
+
+To work from a clone (tests, notebooks, development):
+
+```bash
+git clone https://github.com/maternity-outcomes/fhrma.git
+cd fhrma
+pip install -e ".[examples,test]"
+```
 
 The notebook `analyse_all_methods.ipynb` loads a recording, runs every
 method, and compares them with the expert consensus.
@@ -58,11 +65,11 @@ p_fhr, p_mhr, fhr_true, mhr_true = fhrma.FalseSigDetectDopMHR(rec.fhr1, rec.mhr,
 ### Command line
 
 ```bash
-python -m fhrma methods
-python -m fhrma analyse "data/Examples/Example 4 Doppler stage 2 at min 360.fhrm" --stage2 360 --plot ctg.png
-python -m fhrma evaluate WMFB --subset train
-python -m fhrma evaluate data/FHRMAdataset/analyses/WMFB_orig.mat
-python -m fhrma fs-eval FSDop DopMHRVal --stage 1
+fhrma methods
+fhrma analyse "data/Examples/Example 4 Doppler stage 2 at min 360.fhrm" --stage2 360 --plot ctg.png
+fhrma evaluate WMFB --subset train
+fhrma evaluate data/FHRMAdataset/analyses/WMFB_orig.mat
+fhrma fs-eval FSDop DopMHRVal --stage 1
 ```
 
 ## Project layout and data
@@ -147,8 +154,49 @@ pytest
 
 Regression tests compare against the MATLAB results in `data/`; they are skipped if the data folder is missing.
 
-## Citation and licence
+## Citation
 
-GPL-3.0-or-later, like the original toolbox. Please cite the papers listed in
-the original README: [4] for the toolbox, [1] for the morphological analysis,
-[3] for the FHRMA dataset, [5] for WMFB, [6] for false-signal detection.
+This package is a port of the FHRMA toolbox, which is related to several
+papers. Please cite them if you use any of the data or source code:
+
+- [4] must be cited if you use the toolbox (this package included).
+- [1] if you use the morphological analysis (baseline, accelerations, decelerations).
+- [3] if you use the morphological analysis dataset.
+- [5] if you use the WMFB method (current best) for morphological analysis.
+- [6] if you use the false-signal detection (method, interface and/or dataset).
+
+[1] Houzé de l'Aulnoit A, Boudet S, Demailly R, Delgranche A, Peyrodie L,
+Beuscart R, Houzé de l'Aulnoit D. Automated fetal heart rate analysis for
+baseline determination and acceleration/deceleration detection: A comparison
+of 11 methods versus expert consensus. *Biomedical Signal Processing and
+Control* 2019;49:113–123. doi:[10.1016/j.bspc.2018.10.002](https://doi.org/10.1016/j.bspc.2018.10.002)
+
+[2] Houzé de l'Aulnoit A, Boudet S, Demailly R, Peyrodie L, Beuscart R,
+Houzé de l'Aulnoit D. Baseline fetal heart rate analysis: eleven automatic
+methods versus expert consensus. *2016 38th Annual International Conference of
+the IEEE Engineering in Medicine and Biology Society (EMBC)* 2016:3576–3581.
+doi:[10.1109/EMBC.2016.7591501](https://doi.org/10.1109/EMBC.2016.7591501)
+
+[3] Boudet S, Houzé de l'Aulnoit A, Demailly R, Delgranche A, Peyrodie L,
+Beuscart R, Houzé de l'Aulnoit D. Fetal heart rate signal dataset for training
+morphological analysis methods and evaluating them against an expert consensus.
+*Preprints* 2019. doi:[10.20944/preprints201907.0039.v1](https://doi.org/10.20944/preprints201907.0039.v1)
+
+[4] Boudet S, Houzé de l'Aulnoit A, Demailly R, Delgranche A, Peyrodie L,
+Beuscart R, Houzé de l'Aulnoit D. A fetal heart rate morphological analysis
+toolbox for MATLAB. *SoftwareX* 2020;11:100428.
+doi:[10.1016/j.softx.2020.100428](https://doi.org/10.1016/j.softx.2020.100428)
+
+[5] Boudet S, Houzé de l'Aulnoit A, Demailly R, Peyrodie L, Beuscart R,
+Houzé de l'Aulnoit D. Fetal heart rate baseline computation with a weighted
+median filter. *Computers in Biology and Medicine* 2019;114:103468.
+doi:[10.1016/j.compbiomed.2019.103468](https://doi.org/10.1016/j.compbiomed.2019.103468)
+
+[6] Boudet S, Houzé de l'Aulnoit A, Demailly R, Peyrodie L, Houzé de
+l'Aulnoit D. Use of deep learning to detect the maternal heart rate and false
+signals on fetal heart rate recordings. *Biosensors* 2022;12(9):691.
+doi:[10.3390/bios12090691](https://doi.org/10.3390/bios12090691)
+
+## Licence
+
+GPL-3.0-or-later, like the original toolbox.
