@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fhrma"
-version = "2.1.0"
+version = "2.1.1"
 description = "Fetal Heart Rate Morphological Analysis: Python port of the FHRMA MATLAB toolbox (baseline, accelerations/decelerations, false-signal detection)"
 readme = "README.md"
 requires-python = ">=3.9"

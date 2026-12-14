@@ -36,7 +36,7 @@ from .methods import (
 from .pipeline import Analysis, analyse, analyse_file
 from .preprocessing import interpolFHR, preprocess, removesmallpart
 
-__version__ = "2.1.0"
+__version__ = "2.1.1"
 
 __all__ = [
     "Analysis", "FalseSigDetectDopMHR", "FalseSigDetectScalp", "METHODS", "Recording",
