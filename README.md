@@ -12,19 +12,26 @@ by S. Boudet et al. It provides:
 
 Signals are sampled at 4 Hz; missing signal is coded 0.
 
-## Setup
-
-Nothing to install: `fhrma/` is a plain package directory. Work from this
-folder (scripts, notebooks, `python -m fhrma`) and `import fhrma` picks it up.
-Only the dependencies are needed:
+## Installation
 
 ```bash
-pip install -r requirements.txt
+pip install fhrma              # NumPy + SciPy only
+pip install "fhrma[plot]"      # + matplotlib for fhrma.plot
 ```
 
-NumPy and SciPy are required; matplotlib (plots) and pandas (example notebook)
-are optional. To use the package from another folder, add this folder to the
-path, e.g. `sys.path.insert(0, "/path/to/fhrma-python")` or `PYTHONPATH`.
+This installs the package, the FS model weights and the `fhrma` command.
+The datasets (~440 MB) are not on PyPI: clone the
+[repository](https://github.com/maternity-outcomes/fhrma) for `data/`, then
+point to it with `FHRMA_DATA` or `root=` / `--root` (or work from the clone,
+where it is found automatically).
+
+To work from a clone (tests, notebooks, development):
+
+```bash
+git clone https://github.com/maternity-outcomes/fhrma.git
+cd fhrma
+pip install -e ".[examples,test]"
+```
 
 The notebook `analyse_all_methods.ipynb` loads a recording, runs every
 method, and compares them with the expert consensus.
@@ -58,11 +65,11 @@ p_fhr, p_mhr, fhr_true, mhr_true = fhrma.FalseSigDetectDopMHR(rec.fhr1, rec.mhr,
 ### Command line
 
 ```bash
-python -m fhrma methods
-python -m fhrma analyse "data/Examples/Example 4 Doppler stage 2 at min 360.fhrm" --stage2 360 --plot ctg.png
-python -m fhrma evaluate WMFB --subset train
-python -m fhrma evaluate data/FHRMAdataset/analyses/WMFB_orig.mat
-python -m fhrma fs-eval FSDop DopMHRVal --stage 1
+fhrma methods
+fhrma analyse "data/Examples/Example 4 Doppler stage 2 at min 360.fhrm" --stage2 360 --plot ctg.png
+fhrma evaluate WMFB --subset train
+fhrma evaluate data/FHRMAdataset/analyses/WMFB_orig.mat
+fhrma fs-eval FSDop DopMHRVal --stage 1
 ```
 
 ## Project layout and data
